@@ -27,6 +27,24 @@ const { noindex = false, title, description = 'airdb 应用中心 —— 按平�
     <meta property="og:type" content="website" />
     <link rel="preload" href="/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/fonts/fonts.css" />
+
+    <meta name="theme-color" content="#090c14" />
+    <meta property="og:site_name" content="airdb.app" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:image" content="https://airdb.app/social-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:image" content="https://airdb.app/social-card.png" />
+    <meta property="og:image:alt" content="airdb.app · 按平台浏览应用示例" />
+    {Astro.url.pathname === "/" && (
+      <script type="application/ld+json" set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: "airdb.app",
+        url: "https://airdb.app/"
+      })} />
+    )}
   </head>
   <body>
     {!noindex && <a href="#main" class="sr-only focus:not-sr-only">跳至正文</a>}
