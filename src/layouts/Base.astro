@@ -9,7 +9,7 @@ interface Props {
   noindex?: boolean;
 }
 
-const { noindex = false, title, description = 'airdb 应用中心 —— 汇集我们打造的小程序、iOS、Android、Web 与 Agent 应用。' } =
+const { noindex = false, title, description = 'airdb 应用中心 —— 按平台浏览小程序、iOS、Android、Web 与 Agent 应用示例。' } =
   Astro.props;
 ---
 
@@ -29,8 +29,9 @@ const { noindex = false, title, description = 'airdb 应用中心 —— 汇集�
     <link rel="stylesheet" href="/fonts/fonts.css" />
   </head>
   <body>
+    {!noindex && <a href="#main" class="sr-only focus:not-sr-only">跳至正文</a>}
     <Header />
-    <p class="mx-auto max-w-6xl px-5 pt-4 text-sm text-(--color-fog)">当前应用目录为示例展示，尚未提供真实下载或服务接入。</p>
+    {Astro.url.pathname !== "/" && <p class="mx-auto max-w-6xl px-5 pt-4 text-sm text-(--color-fog)">当前应用目录为示例展示，尚未提供真实下载或服务接入。</p>}
     <slot />
     <Footer />
 
